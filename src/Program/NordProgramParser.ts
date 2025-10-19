@@ -112,6 +112,11 @@ export class NordProgramParser {
         const bitOffset = schema.meta()?.bitOffset as number;
 
         const data = (buffer.readUIntBE(byteOffset, 1) >> bitOffset) & 1;
+
+        if (schema.meta()?.inverse ?? false){
+            return data ? false : true;
+        }
+        
         return data ? true : false;
     }
 

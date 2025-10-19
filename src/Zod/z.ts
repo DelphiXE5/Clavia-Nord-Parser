@@ -36,6 +36,18 @@ function uint3(
         .meta(binaryLocation(byteOffset, bitOffset, 3));
 }
 
+function uint7(
+    byteOffset: number,
+    bitOffset: number,
+    params?: string | zod.core.$ZodNumberParams
+) {
+    return zod
+        .number(params)
+        .min(0)
+        .max(127)
+        .meta(binaryLocation(byteOffset, bitOffset, 7));
+}
+
 function uint8(
     byteOffset: number,
     bitOffset: number,
@@ -88,6 +100,7 @@ const z = {
     ...zod,
     uint2,
     uint3,
+    uint7,
     uint8,
     uint16,
     uint32,
