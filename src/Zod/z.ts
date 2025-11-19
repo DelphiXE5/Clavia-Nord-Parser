@@ -48,6 +48,30 @@ function uint7(
         .meta(binaryLocation(byteOffset, bitOffset, 7));
 }
 
+// inverse signed (i)
+function int7(byteOffset: number,
+    bitOffset: number,
+    params?: string | zod.core.$ZodNumberParams
+) {
+    return zod
+        .number(params)
+        .min(-63)
+        .max(63)
+        .meta(binaryLocation(byteOffset, bitOffset, 7)).meta({signed: true});
+}
+
+// inverse signed (i)
+function iint7(byteOffset: number,
+    bitOffset: number,
+    params?: string | zod.core.$ZodNumberParams
+) {
+    return zod
+        .number(params)
+        .min(-63)
+        .max(63)
+        .meta(binaryLocation(byteOffset, bitOffset, 7)).meta({inverseSigned: true});
+}
+
 function uint8(
     byteOffset: number,
     bitOffset: number,
@@ -100,6 +124,8 @@ const z = {
     ...zod,
     uint2,
     uint3,
+    int7,
+    iint7,
     uint7,
     uint8,
     uint16,
